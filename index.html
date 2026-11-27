@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kho Lời Thánh Ca</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-left">
+      <div class="brand-logo" onclick="goHome()">Kho Lời Thánh Ca</div>
+      <div class="nav-links">
+        <a class="nav-link active" onclick="goHome()">Trang Chủ</a>
+        <a class="nav-link" onclick="openLibrary('')">Thánh Ca</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" onclick="toggleTheme()" id="themeIcon">☀️</button>
+    </div>
+  </div>
+
+  <!-- CONTAINER -->
+  <div class="app-container">
+
+    <!-- 1. TRANG CHỦ -->
+    <div id="homeView" class="animate-in">
+      <div id="noticeBanner" class="notice-banner">
+        <span class="notice-marquee" id="noticeText"></span>
+      </div>
+
+      <h1 class="hero-title">Kho Lời Thánh Ca<br><span>Tra Cứu Bài Hát Đơn Giản & Nhanh Chóng</span></h1>
+      <p class="hero-quote">"Hãy dùng những bài thánh vịnh, thánh thi và thánh ca do Thần Khí linh hứng, mà hát khen cảm tạ Thiên Chúa với hết lòng anh em."<br>— Cl 3, 16 —</p>
+
+      <!-- KHUNG TÌM KIẾM & ĐỀ XUẤT -->
+      <div class="search-wrapper">
+        <div class="hero-search-box">
+          <input type="text" id="mainSearchInput" class="hero-search-input" placeholder="Tìm kiếm nhanh tên bài hát, lời ca, tác giả..." oninput="handleSearchInput()" onkeydown="if(event.key==='Enter') executeSearch()">
+          <button class="hero-search-btn" onclick="executeSearch()">Tìm kiếm</button>
+        </div>
+        <div id="suggestionsDropdown" class="suggestions-dropdown"></div>
+      </div>
+    </div>
+
+    <!-- 2. GIAO DIỆN KẾT QUẢ / THƯ VIỆN -->
+    <div id="libraryView" class="animate-in" style="display: none;">
+      <div class="library-header">
+        <button class="back-home-btn" onclick="goHome()">← Về Trang Chủ</button>
+        <span id="resultCount" style="font-size: 14px; color: var(--text-muted); font-weight: 600;"></span>
+      </div>
+
+      <div class="filter-bar">
+        <select id="seasonFilter" onchange="filterSongs()">
+          <option value="">Tất Cả Mùa</option>
+          <option value="Mùa Vọng">Mùa Vọng</option>
+          <option value="Giáng Sinh">Giáng Sinh</option>
+          <option value="Mùa Chay">Mùa Chay</option>
+          <option value="Phục Sinh">Phục Sinh</option>
+          <option value="Thường Niên">Thường Niên</option>
+          <option value="Xuân">Xuân</option>
+          <option value="Hôn Phối">Hôn Phối</option>
+          <option value="Cầu Hồn">Cầu Hồn</option>
+          <option value="Cha Mẹ">Cha Mẹ</option>
+          <option value="Các Thánh">Các Thánh</option>
+          <option value="Tạ Ơn & Kỉ Niệm">Tạ Ơn & Kỉ Niệm</option>
+          <option value="Khác">Khác</option>
+        </select>
+        <select id="genreFilter" onchange="filterSongs()">
+          <option value="">Tất Cả Thể Loại</option>
+          <option value="Nhập Lễ">Nhập Lễ</option>
+          <option value="Dâng Lễ">Dâng Lễ</option>
+          <option value="Hiệp Lễ">Hiệp Lễ</option>
+          <option value="Kết Lễ">Kết Lễ</option>
+          <option value="Đức Mẹ">Đức Mẹ</option>
+          <option value="Khác">Khác</option>
+        </select>
+        <select id="bookFilter" onchange="filterSongs()">
+          <option value="">Tất Cả Sách</option>
+          <option value="Dân Chúa">Dân Chúa</option>
+          <option value="Thánh Tình Ca">Thánh Tình Ca</option>
+          <option value="Hát Cộng Đồng">Hát Cộng Đồng</option>
+          <option value="Thường Niên">Thường Niên</option>
+          <option value="Mùa Chay & Phục Sinh">Mùa Chay & Phục Sinh</option>
+          <option value="Ca Mừng Chúa 2">Ca Mừng Chúa 2</option>
+          <option value="Thánh Ca 3">Thánh Ca 3</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+
+      <div id="songContainer" class="song-grid"></div>
+    </div>
+
+    <!-- 3. GIAO DIỆN CHI TIẾT BÀI HÁT -->
+    <div id="detailView" class="animate-in" style="display: none;">
+      <button class="detail-back" onclick="backToLibrary()">← Trở lại danh sách</button>
+      <div id="detailContent"></div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <strong>Kho Lời Thánh Ca</strong><br>
+    Email: fxtgiangcontact.vn@gmail.com<br>
+    Hotline: 0366097869
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
